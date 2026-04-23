@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shogran Heights | Luxury Mountain Resort</title>
+    <meta name="description" content="Experience the ultimate mountain getaway at Shogran Heights. Luxury rooms, forest views, and adventure treks in the heart of Shogran, Pakistan.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="logo">SHOGRAN HEIGHTS</div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#experiences">Experiences</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#location">Location</a>
+            <a href="#booking" class="btn btn-secondary" style="padding: 0.6rem 1.5rem;">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Escape to the Peaks</h1>
+            <p>Experience alpine luxury where the clouds meet the pine forests of Shogran.</p>
+        </div>
+
+        <!-- Floating Check Bar -->
+        <div class="booking-bar">
+            <div class="input-group">
+                <label>Check In</label>
+                <input type="date" id="check-in-main">
+            </div>
+            <div class="input-group">
+                <label>Check Out</label>
+                <input type="date" id="check-out-main">
+            </div>
+            <div class="input-group">
+                <label>Guests</label>
+                <select>
+                    <option>1 Guest</option>
+                    <option selected>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>Family (4+)</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="document.getElementById('booking').scrollIntoView()">Check Availability</button>
+        </div>
+    </section>
+
+    <!-- Experience Matrix -->
+    <section id="experiences">
+        <div class="section-title">
+            <h2>Shogran Experiences</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="exp-grid">
+            <div class="exp-card">
+                <img src="assets/jeep.png" alt="Jeep Safari">
+                <div class="exp-content">
+                    <h3>Jeep Safari to Siri Paye</h3>
+                    <p>Adventure through the rugged terrain to the high altitude meadows.</p>
+                </div>
+            </div>
+            <div class="exp-card">
+                <img src="https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&q=80&w=800" alt="Starlit Bonfire">
+                <div class="exp-content">
+                    <h3>Starlit Bonfires</h3>
+                    <p>Cozy evenings under the starry Himalayan sky with local music.</p>
+                </div>
+            </div>
+            <div class="exp-card">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&q=80&w=800" alt="Alpine Trekking">
+                <div class="exp-content">
+                    <h3>Alpine Trekking</h3>
+                    <p>Guided nature walks through ancient cedar and pine forests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Showcase Section -->
+    <section id="rooms" style="background-color: #fff;">
+        <div class="section-title">
+            <h2>Luxury Accommodations</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div id="room-container" class="room-grid">
+            <!-- Loading Skeletons -->
+            <div class="room-card loading">
+                <div class="room-img skeleton"></div>
+                <div class="room-info">
+                    <div class="skeleton-title skeleton" style="height: 24px; width: 80%; margin-bottom: 1rem;"></div>
+                    <div class="skeleton-text skeleton" style="height: 16px; width: 100%; margin-bottom: 0.5rem;"></div>
+                    <div class="skeleton-text skeleton" style="height: 16px; width: 90%;"></div>
+                    <div class="room-meta">
+                        <div class="skeleton-price skeleton" style="height: 30px; width: 40%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="room-card loading">
+                <div class="room-img skeleton"></div>
+                <div class="room-info">
+                    <div class="skeleton-title skeleton" style="height: 24px; width: 80%; margin-bottom: 1rem;"></div>
+                    <div class="skeleton-text skeleton" style="height: 16px; width: 100%; margin-bottom: 0.5rem;"></div>
+                    <div class="skeleton-text skeleton" style="height: 16px; width: 90%;"></div>
+                    <div class="room-meta">
+                        <div class="skeleton-price skeleton" style="height: 30px; width: 40%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking-section">
+        <div class="section-title">
+            <h2>Reserve Your Stay</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="booking-container">
+            <div class="steps">
+                <div class="step active" data-step="1">1</div>
+                <div class="step" data-step="2">2</div>
+                <div class="step" data-step="3">3</div>
+            </div>
+
+            <form id="booking-form">
+                <!-- Step 1: Dates & Room -->
+                <div class="form-step active" id="step-1">
+                    <div class="form-group">
+                        <label>Select Room Type</label>
+                        <select name="room_type" id="booking-room-select" required>
+                            <!-- Options filled dynamically -->
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Check-in</label>
+                            <input type="date" name="check_in" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out</label>
+                            <input type="date" name="check_out" required>
+                        </div>
+                    </div>
+                    <div class="form-nav">
+                        <div></div>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Guest Info -->
+                <div class="form-step" id="step-2">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" placeholder="+92 300 1234567" required>
+                    </div>
+                    <div class="form-nav">
+                        <button type="button" class="btn btn-outline" onclick="nextStep(1)">Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">Review</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirmation -->
+                <div class="form-step" id="step-3">
+                    <div id="booking-summary" style="margin-bottom: 2rem; padding: 1.5rem; background: #fdf2e9; border-radius: 10px;">
+                        <!-- Summary injected via JS -->
+                    </div>
+                    <div class="form-group">
+                        <label>Special Requests (Optional)</label>
+                        <textarea name="requests" rows="3"></textarea>
+                    </div>
+                    <div class="form-nav">
+                        <button type="button" class="btn btn-outline" onclick="nextStep(2)">Back</button>
+                        <button type="submit" id="submit-booking" class="btn btn-secondary">Confirm Booking</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location">
+        <div class="section-title">
+            <h2>Find Us</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="location-content" style="display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;">
+            <div class="map-placeholder" style="flex: 1; min-width: 300px; height: 400px; background: #eee; border-radius: 20px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200" alt="Map Location" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.6;">
+                <div style="position: absolute; text-align: center; color: var(--color-forest);">
+                    <i data-lucide="map-pin" style="width: 48px; height: 48px;"></i>
+                    <p style="font-weight: 700; margin-top: 0.5rem;">Shogran Heights, Kaghan Valley</p>
+                </div>
+            </div>
+            <div class="location-info" style="flex: 1; min-width: 300px;">
+                <h3>The Journey to Peace</h3>
+                <p style="margin: 1.5rem 0;">Shogran is located 34 km from Balakot. The climb from Kiwai is an adventure in itself.</p>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;"><i data-lucide="map-pin" style="color: var(--color-cedar);"></i> <strong>Location:</strong> Shogran, Tehsil Balakot</li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;"><i data-lucide="navigation" style="color: var(--color-cedar);"></i> <strong>From Kiwai:</strong> 7 km (approx. 30 mins)</li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;"><i data-lucide="car" style="color: var(--color-cedar);"></i> <strong>Accessibility:</strong> 4x4 Jeep recommended in winter</li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;"><i data-lucide="phone" style="color: var(--color-cedar);"></i> <strong>Contact:</strong> +92 997 1234567</li>
+                </ul>
+                <a href="https://maps.google.com" target="_blank" class="btn btn-secondary" style="margin-top: 2rem;">Open in Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923001234567?text=Hi%20Shogran%20Heights,%20I%20want%20to%20book%20a%20room." class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <i data-lucide="check-circle-2" style="font-size: 4rem; color: #25D366; margin-bottom: 1rem;"></i>
+            <h2>Booking Successful!</h2>
+            <p style="margin: 1.5rem 0;">Thank you for choosing Shogran Heights. We have received your request and will contact you shortly.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Shogran Heights</h4>
+                <p>Luxury at its peak. Experience the majesty of the Himalayas with premium comfort.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#experiences">Experiences</a></li>
+                    <li><a href="#rooms">Rooms</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <i data-lucide="facebook"></i>
+                    <i data-lucide="instagram"></i>
+                    <i data-lucide="twitter"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; opacity: 0.5; font-size: 0.875rem; margin-top: 3rem;">
+            &copy; 2024 Shogran Heights Resort. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
